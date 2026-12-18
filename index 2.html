@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070910">
+<title>Examo — Elevate Your Learning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070910;--panel:rgba(17,21,33,.72);--line:rgba(220,185,117,.22);--gold:#e6bd78;--gold2:#fff0c9;--text:#f4f1eb;--muted:#9da4b5;--blue:#5d5bff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-2}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 70% 28%,rgba(90,66,35,.18),transparent 40%),linear-gradient(180deg,rgba(5,7,14,.08),#070910 88%)}
+.wrap{width:min(1180px,calc(100% - 44px));margin:auto}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.08)}
+.logo{font-family:'Space Grotesk';font-size:25px;font-weight:700;letter-spacing:-1px}.logo b{color:var(--gold)}
+.logoMark{display:inline-grid;place-items:center;width:31px;height:31px;margin-right:9px;border:1px solid var(--gold);border-radius:9px;color:var(--gold);font-size:17px}
+.navlinks{display:flex;gap:28px;align-items:center}.navlinks a{color:#c4c6ce;text-decoration:none;font-size:13px}.navlinks a:hover{color:var(--gold)}
+.pill{border:1px solid var(--line);padding:10px 16px;border-radius:30px;color:var(--gold)!important}
+.hero{min-height:650px;display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:10px;position:relative}
+.kicker{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700;text-transform:uppercase}
+h1{font-family:'Space Grotesk';font-size:clamp(48px,6.3vw,82px);line-height:.99;letter-spacing:-4px;margin:20px 0 18px;font-weight:600}
+h1 span{color:var(--gold);text-shadow:0 0 32px rgba(230,189,120,.25)}
+.sub{font-size:16px;line-height:1.8;color:var(--muted);max-width:480px}
+.btnrow{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{border:1px solid rgba(230,189,120,.38);background:rgba(20,22,31,.75);color:var(--text);padding:13px 19px;border-radius:8px;font-weight:700;cursor:pointer;transition:.25s}
+.btn.primary{background:linear-gradient(135deg,#f2d59b,#c18a42);color:#17120b;border:0;box-shadow:0 8px 35px rgba(202,151,77,.2)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(230,189,120,.16)}
+.heroVisual{height:530px;position:relative;display:grid;place-items:center;perspective:1000px}
+.orbital{position:absolute;width:min(470px,90%);aspect-ratio:1;border:1px solid rgba(230,189,120,.2);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 35px rgba(230,189,120,.08),inset 0 0 35px rgba(230,189,120,.05);animation:orbit 22s linear infinite}
+.orbital:before,.orbital:after{content:"";position:absolute;border:1px solid rgba(230,189,120,.16);border-radius:50%;inset:12%}
+.orbital:after{inset:25%}
+@keyframes orbit{to{transform:rotateX(68deg) rotateZ(342deg)}}
+.core{width:180px;height:180px;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(32deg);animation:float 6s ease-in-out infinite}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;animation:spin 18s linear infinite}
+.face{position:absolute;width:180px;height:180px;border:1px solid rgba(255,220,160,.75);background:linear-gradient(135deg,rgba(246,204,137,.38),rgba(80,54,30,.13));box-shadow:inset 0 0 35px rgba(255,211,140,.16),0 0 35px rgba(226,170,95,.13);backdrop-filter:blur(5px)}
+.front{transform:translateZ(90px)}.back{transform:rotateY(180deg) translateZ(90px)}.right{transform:rotateY(90deg) translateZ(90px)}.left{transform:rotateY(-90deg) translateZ(90px)}.top{transform:rotateX(90deg) translateZ(90px)}.bottom{transform:rotateX(-90deg) translateZ(90px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -17px}}
+.glow{position:absolute;width:230px;height:230px;border-radius:50%;background:#c68a45;filter:blur(95px);opacity:.22}
+.holo{position:absolute;border:1px solid rgba(237,199,133,.38);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(230,189,120,.04));backdrop-filter:blur(9px);box-shadow:0 15px 40px #0007;border-radius:9px;padding:13px 15px;color:#e9d6b2;font-size:11px;letter-spacing:.5px}
+.holo.one{top:16%;left:3%;transform:rotateY(18deg) rotateZ(-7deg)}.holo.two{right:1%;top:26%;transform:rotateY(-18deg) rotateZ(7deg)}.holo.three{bottom:13%;left:10%;transform:rotateY(15deg) rotateZ(5deg)}
+.holo strong{display:block;font-size:17px;margin-top:7px;color:#fff0cf}
+.section{padding:65px 0}.sectionHead{text-align:center;margin-bottom:30px}.sectionHead h2{font:600 clamp(30px,4vw,44px) 'Space Grotesk';margin:12px 0}.sectionHead p{color:var(--muted);margin:0}
+.examGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.exam{position:relative;overflow:hidden;text-align:left;min-height:170px;padding:22px;border:1px solid rgba(230,189,120,.19);border-radius:14px;background:linear-gradient(145deg,rgba(24,29,43,.88),rgba(9,12,20,.78));color:var(--text);cursor:pointer;transition:.28s;transform-style:preserve-3d}
+.exam:before{content:"";position:absolute;width:130px;height:130px;right:-45px;top:-55px;border-radius:50%;background:rgba(218,168,94,.11);filter:blur(15px)}
+.exam:hover{border-color:rgba(230,189,120,.7);transform:translateY(-7px) rotateX(3deg);box-shadow:0 18px 40px #0007}
+.exam .symbol{font-size:25px;color:var(--gold)}.exam strong{display:block;font:600 20px 'Space Grotesk';margin:18px 0 5px}.exam small{color:var(--muted)}
+.exam .arrow{position:absolute;right:20px;bottom:20px;color:var(--gold);font-size:20px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.feature{padding:23px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(17,21,33,.55)}.feature .symbol{font-size:25px}.feature h3{font:600 18px 'Space Grotesk'}.feature p{font-size:14px;line-height:1.7;color:var(--muted)}
+footer{border-top:1px solid rgba(255,255,255,.09);padding:28px 0;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.76);backdrop-filter:blur(14px);display:none;place-items:center;padding:20px;z-index:10}.modal.open{display:grid}
+.dialog{width:min(640px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#171d2b,#0b0e16);border:1px solid rgba(230,189,120,.35);border-radius:18px;padding:25px;box-shadow:0 25px 100px #000}
+.dialogTop{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:1px solid var(--line);color:var(--text);border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
+.subjects{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.subject{background:#1d2433;border:1px solid #39404c;border-radius:30px;padding:9px 13px;color:#eee;cursor:pointer}.subject.active{border-color:var(--gold);color:var(--gold)}
+.question{padding:18px;border-radius:12px;background:#0b101a;border:1px solid var(--line);margin-top:15px}.question h3{font-size:18px;line-height:1.5}.choice{display:block;width:100%;text-align:left;background:#171e2b;border:1px solid #303849;color:#eee;padding:12px;border-radius:9px;margin:8px 0;cursor:pointer}.choice.good{border-color:#70c995}.choice.bad{border-color:#e47c7c}.muted{color:var(--muted);font-size:13px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:55px 0 15px}.heroVisual{height:390px;order:-1}.heroCopy{text-align:center}.sub{margin:auto}.btnrow{justify-content:center}.examGrid,.features{grid-template-columns:repeat(2,1fr)}h1{letter-spacing:-2px}}
+@media(max-width:520px){.wrap{width:calc(100% - 30px)}nav{height:68px}.navlinks{gap:12px}.navlinks a:not(.pill){display:none}.heroVisual{height:320px}.core,.face{width:130px;height:130px}.front{transform:translateZ(65px)}.back{transform:rotateY(180deg) translateZ(65px)}.right{transform:rotateY(90deg) translateZ(65px)}.left{transform:rotateY(-90deg) translateZ(65px)}.top{transform:rotateX(90deg) translateZ(65px)}.bottom{transform:rotateX(-90deg) translateZ(65px)}.examGrid,.features{grid-template-columns:1fr}.holo{font-size:9px}.holo strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+<nav class="wrap">
+  <div class="logo"><span class="logoMark">E</span>exa<b>mo</b></div>
+  <div class="navlinks"><a href="#exams">Exams</a><a href="#features">Experience</a><a href="#about">About</a><a class="pill" href="#exams">Start learning ↗</a></div>
+</nav>
+<main>
+<section class="hero wrap" id="about">
+  <div class="heroCopy">
+    <div class="kicker">A new dimension of preparation</div>
+    <h1>ELEVATE<br><span>YOUR POTENTIAL</span></h1>
+    <p class="sub">A focused space to prepare for your next big milestone. Explore exams, practise concepts and turn every attempt into progress.</p>
+    <div class="btnrow"><button class="btn primary" onclick="document.getElementById('exams').scrollIntoView({behavior:'smooth'})">Explore the platform ↗</button><button class="btn" onclick="openPractice('Quick Practice')">Try a question</button></div>
+  </div>
+  <div class="heroVisual" aria-label="Animated 3D golden glass cube">
+    <div class="glow"></div><div class="orbital"></div>
+    <div class="core"><div class="cube"><div class="face front"></div><div class="face back"></div><div class="face right"></div><div class="face left"></div><div class="face top"></div><div class="face bottom"></div></div></div>
+    <div class="holo one">EXAM READINESS<strong>01 / BUILD</strong></div><div class="holo two">YOUR NEXT LEVEL<strong>∞ POSSIBILITIES</strong></div><div class="holo three">LEARN · PRACTISE · GROW<strong>EXAMO</strong></div>
+  </div>
+</section>
+<section class="section wrap" id="exams">
+  <div class="sectionHead"><div class="kicker">Choose your path</div><h2>One platform. Many possibilities.</h2><p>Select an exam to explore your practice space.</p></div>
+  <div class="examGrid" id="examGrid"></div>
+</section>
+<section class="section wrap" id="features">
+  <div class="sectionHead"><div class="kicker">Built around your progress</div><h2>Practice with purpose.</h2><p>Designed to make preparation clear, focused and engaging.</p></div>
+  <div class="features">
+    <article class="feature"><div class="symbol">◈</div><h3>Focused practice</h3><p>Explore subjects and practise one concept at a time.</p></article>
+    <article class="feature"><div class="symbol">⌁</div><h3>Instant feedback</h3><p>Understand your attempts with explanations after answering.</p></article>
+    <article class="feature"><div class="symbol">✧</div><h3>Progress mindset</h3><p>Build a consistent routine and learn from every attempt.</p></article>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>© 2026 Examo. Your exam. Your next level.</span><span>Early preview · Sample questions only</span></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="dialog"><div class="dialogTop"><div><div class="kicker">Practice preview</div><h2 id="modalTitle">Quick Practice</h2></div><button class="close" onclick="closePractice()" aria-label="Close">×</button></div>
+ <div class="subjects" id="subjects"></div><div id="quizArea"></div><p class="muted">This preview uses sample questions, not a verified full exam question bank.</p></div>
+</div>
+<script>
+// Lightweight animated starfield: canvas only, no external 3D library required.
+(()=>{const c=document.getElementById('space'),ctx=c.getContext('2d');let w,h,stars=[],raf;
+function resize(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';stars=Array.from({length:Math.min(150,Math.floor(innerWidth/7))},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*1.5+.3,r:Math.random()*1.2+.25}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const s of stars){s.y-=s.z*.18*devicePixelRatio;if(s.y<0){s.y=h;s.x=Math.random()*w}ctx.beginPath();ctx.fillStyle=`rgba(238,203,147,${.12+s.z*.22})`;ctx.arc(s.x,s.y,s.r*devicePixelRatio,0,Math.PI*2);ctx.fill()}raf=requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();draw();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else draw()})})();
+const exams=[['⚛','JEE Main','Engineering entrance'],['✧','JEE Advanced','Advanced problem solving'],['▥','CAT','MBA entrance'],['▤','CA Foundation','Chartered accountancy'],['▧','CA Intermediate','Chartered accountancy'],['♜','CA Final','Chartered accountancy'],['✚','NEET','Medical entrance'],['⌂','MHT-CET','Maharashtra entrance'],['◫','SSC & Banking','Government exams']];
+const grid=document.getElementById('examGrid');
+exams.forEach(([ico,name,desc])=>{const b=document.createElement('button');b.className='exam';b.innerHTML=`<span class="symbol">${ico}</span><strong>${name}</strong><small>${desc}</small><span class="arrow">↗</span>`;b.onclick=()=>openPractice(name);grid.appendChild(b)});
+const bank={
+'General':[{q:'Which is the largest planet in our solar system?',a:['Earth','Jupiter','Saturn','Mars'],c:1,e:'Jupiter is the largest planet in our solar system.'},{q:'What is 15% of 200?',a:['15','20','30','35'],c:2,e:'15% of 200 = 0.15 × 200 = 30.'}],
+'Mathematics':[{q:'If 2x + 5 = 17, what is x?',a:['5','6','7','8'],c:1,e:'2x = 12, therefore x = 6.'},{q:'What is the derivative of x² with respect to x?',a:['x','2x','x³','2'],c:1,e:'By the power rule, the derivative is 2x.'}],
+'Accounts':[{q:'The basic accounting equation is:',a:['Assets = Liabilities + Capital','Assets = Income − Expenses','Capital = Assets + Liabilities','None'],c:0,e:'Assets = Capital + Liabilities.'}],
+'Reasoning':[{q:'Find the next number: 2, 4, 8, 16, __',a:['18','24','30','32'],c:3,e:'Each term is multiplied by 2. The next number is 32.'}]
+};
+let questions=bank.General,idx=0,score=0,answered=false;
+function openPractice(name){document.getElementById('modalTitle').textContent=name;document.getElementById('modal').classList.add('open');const opts=name.includes('CA')?['Accounts','General']:name.includes('JEE')||name==='MHT-CET'?['Mathematics','General']:name==='CAT'?['Reasoning','Mathematics','General']:['General','Reasoning'];const s=document.getElementById('subjects');s.innerHTML='';opts.forEach((v,i)=>{let b=document.createElement('button');b.className='subject';b.textContent=v;b.onclick=()=>{questions=bank[v]||bank.General;idx=score=0;render();s.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active')};s.append(b);if(i===0)b.click()})}
+function closePractice(){document.getElementById('modal').classList.remove('open')}
+function render(){const q=questions[idx],root=document.getElementById('quizArea');answered=false;root.innerHTML=`<div class="muted">Question ${idx+1} of ${questions.length} · Score ${score}</div><div class="question"><h3>${q.q}</h3><div id="choices"></div><div id="feedback" class="muted"></div><div style="margin-top:15px"><button class="btn primary" id="next">Next →</button></div></div>`;q.a.forEach((v,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>answer(i,b);document.getElementById('choices').append(b)});document.getElementById('next').onclick=()=>{if(idx<questions.length-1){idx++;render()}else{root.innerHTML=`<div class="question"><h3>Practice complete</h3><p>Your score: ${score}/${questions.length}</p><button class="btn primary" onclick="closePractice()">Close</button></div>`}}}
+function answer(i,btn){if(answered)return;answered=true;const q=questions[idx];document.querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('good')});if(i===q.c){score++;btn.classList.add('good')}else btn.classList.add('bad');document.getElementById('feedback').textContent=(i===q.c?'Correct! ':'Not quite. ')+q.e}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closePractice()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePractice()});
+</script>
+</body>
+</html>
